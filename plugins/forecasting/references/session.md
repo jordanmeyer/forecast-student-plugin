@@ -17,7 +17,7 @@ Class 00 runs from the plugin alone. For later activities, look for the matching
 Each activity skill gives a brief path such as `players/instructions.md`. Its first component is the internal activity argument, here `players`. Use that argument even when the public skill has a different name. For a new chat run the matching launcher from the **project root**. Reuse the open folder for subsequent questions. The installed plugin directory contains plugin.json.
 
 - macOS: `sh "<plugin>/scripts/setup.sh" <activity>`
-- Windows: `powershell -NoProfile -File "<plugin>\scripts\setup.ps1" <activity>`
+- Windows in the desktop app’s default PowerShell terminal uses `& "<plugin>\scripts\setup.cmd" <activity>`. Quote a school, station or ticker as one argument. Pass only the choice and activity described below. Keep the Windows sandbox enabled and decline any request to elevate the launcher.
 
 ## Personalize the example before saving a choice
 

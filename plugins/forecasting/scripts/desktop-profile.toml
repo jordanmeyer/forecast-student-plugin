@@ -1,4 +1,4 @@
-# Local project only. Reopen Decision614/Forecasting in a fresh Work chat.
+# Open Decision614/Forecasting alone in a fresh local Codex chat.
 default_permissions = "duke_forecasting"
 approval_policy = "on-request"
 approvals_reviewer = "user"
@@ -6,9 +6,10 @@ web_search = "disabled"
 allow_login_shell = false
 
 #windows [windows]
-#windows sandbox = "mxc"
+#windows sandbox = "elevated"
 
 [features]
+#windows prefer_mxc = false
 network_proxy = true
 computer_use = false
 browser_use = false

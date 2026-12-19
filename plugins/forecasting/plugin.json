@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "forecasting",
-  "version": "11.2.0",
+  "version": "11.2.1",
   "description": "Set up each activity, retrieve dated inputs and run student-specified forecasting analyses for Decision 614.",
   "author": {
     "name": "Jordan Meyer"
