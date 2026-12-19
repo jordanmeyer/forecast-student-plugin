@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "forecasting",
+  "version": "11.2.0",
+  "description": "Set up each activity, retrieve dated inputs and run student-specified forecasting analyses for Decision 614.",
+  "author": {
+    "name": "Jordan Meyer"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Decision 614 Forecasting",
+        "shortDescription": "Open a forecasting assignment, ask questions in your own words and explore the data in R.",
+        "developerName": "Jordan Meyer",
+        "category": "Education",
+        "defaultPrompt": [
+          "$course-setup Set up my Forecasting project.",
+          "$weather Find the closest qualifying NOAA station to Durham, NC.",
+          "$returning-players I want to follow Duke. Which players are eligible for forecasting?",
+          "$stock-beta I think Nvidia’s beta exceeds one. How could I test that?",
+          "$team-margin I follow Duke. Can we find a training game against North Carolina?",
+          "$team-efficiency I think prior pace adds little. How could I test that for Duke?",
+          "$tax-deposits I’d like to use Monday as my reference day and measure time in days.",
+          "$treasury-auctions How would a larger offering affect bids? Help me design a comparison.",
+          "$midterm-practice Let me interpret cards 1 and 2 before you check my work.",
+          "$win-probability I’d like to group shooting gaps in five-point bands.",
+          "$upset-alerts I follow Duke. Which matchup is on my upset card?",
+          "$probability-decisions Reopen my win forecasts. What happens if a missed win costs twice as much?",
+          "$market-rehearsal Show me the Accenture earnings question. Show the dated quote.",
+          "$competing-claims Reopen card 4. I want to check the player forecasts before trusting the agent.",
+          "$residual-diagnostics Use Duke’s shooting gap. Keep the residual plot unlabeled.",
+          "$cash-benchmarks I manage the December payroll. Which month can I actually observe?",
+          "$market-project I’m interested in airlines. Which upcoming questions have dated evidence?",
+          "$seasonal-receipts I care about the annual reserve. Show the cutoff and rebuild both benchmarks.",
+          "$seasonal-outlays I manage a cash reserve. Which full month can I forecast?"
+        ]
+      }
+    }
+  }
+}

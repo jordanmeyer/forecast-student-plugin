@@ -1,0 +1,74 @@
+# Local project only. Reopen Decision614/Forecasting in a fresh Work chat.
+default_permissions = "duke_forecasting"
+approval_policy = "on-request"
+approvals_reviewer = "user"
+web_search = "disabled"
+allow_login_shell = false
+
+#windows [windows]
+#windows sandbox = "mxc"
+
+[features]
+network_proxy = true
+computer_use = false
+browser_use = false
+browser_use_external = false
+apps = false
+
+[plugins._default]
+enabled = false
+[plugins."forecasting@forecast-student-plugin"]
+enabled = true
+
+[shell_environment_policy]
+inherit = "core"
+exclude = ["*_TOKEN", "*_SECRET*", "*_KEY", "*PASSWORD*", "SSH_AUTH_SOCK", "SSH_AGENT_PID"]
+
+[shell_environment_policy.set]
+#mac TMPDIR = "COURSE_TMP"
+#windows TEMP = "COURSE_TMP"
+#windows TMP = "COURSE_TMP"
+
+[permissions.duke_forecasting]
+description = "Decision 614 Forecasting"
+
+[permissions.duke_forecasting.filesystem]
+":root" = "deny"
+":minimal" = "read"
+#mac "/System/Library" = "read"
+#mac "/Library/Frameworks/R.framework" = "read"
+#windows "C:/Program Files/R" = "read"
+#windows "~/AppData/Local/Programs/R" = "read"
+#windows "~/AppData/Local/R" = "read"
+"~/.codex/plugins/cache/forecast-student-plugin/forecasting" = "read"
+
+[permissions.duke_forecasting.filesystem."~/Decision614/Forecasting"]
+"." = "write"
+".codex" = "read"
+".git" = "deny"
+".agents" = "deny"
+".aws" = "deny"
+
+[permissions.duke_forecasting.network]
+enabled = true
+allow_local_binding = false
+
+[permissions.duke_forecasting.network.domains]
+# Public software distributions. No student logins.
+"cran.r-project.org" = "allow"
+"cloud.r-project.org" = "allow"
+"github.com" = "allow"
+"release-assets.githubusercontent.com" = "allow"
+"pypi.org" = "allow"
+"files.pythonhosted.org" = "allow"
+
+# Public course data. Request other research destinations individually.
+"api.fiscaldata.treasury.gov" = "allow"
+"fred.stlouisfed.org" = "allow"
+"www.federalreserve.gov" = "allow"
+"site.api.espn.com" = "allow"
+"external-api.kalshi.com" = "allow"
+"www.ncei.noaa.gov" = "allow"
+"fc.yahoo.com" = "allow"
+"query1.finance.yahoo.com" = "allow"
+"query2.finance.yahoo.com" = "allow"

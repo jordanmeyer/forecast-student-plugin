@@ -1,0 +1,20 @@
+{
+  "name": "forecast-student-plugin",
+  "interface": {
+    "displayName": "Decision 614 Forecasting"
+  },
+  "plugins": [
+    {
+      "name": "forecasting",
+      "category": "Education",
+      "source": {
+        "source": "local",
+        "path": "./plugins/forecasting"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      }
+    }
+  ]
+}
