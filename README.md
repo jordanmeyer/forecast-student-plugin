@@ -2,7 +2,7 @@
 
 Use the **ChatGPT desktop app** on Mac or Windows. Sign in to your Duke workspace. You can install the course plugin without a GitHub account.
 
-**Windows pilot.** In **Codex → This computer**, finish the app’s [Windows sandbox setup](https://learn.chatgpt.com/docs/windows/windows-sandbox) before starting the course. An administrator approves sandbox setup once. Course commands run under a restricted account. If the app offers only **Continue without administrator access**, stop and ask campus IT for help. Keep PowerShell policy, firewall and local network protections in place.
+**Windows pilot.** Use an up-to-date Windows 11 computer that supports [MXC](https://learn.chatgpt.com/docs/windows/windows-sandbox). If ChatGPT asks you to finish Windows setup, check **Ask for approval** again afterward. Leave Windows security settings and PowerShell policy alone.
 
 ## Install once
 
@@ -11,10 +11,10 @@ Open **Plugins**. If prompted, choose **Connect plugins → Browse all plugins**
 | Field | Enter |
 | --- | --- |
 | Source | `jordanmeyer/forecast-student-plugin` |
-| Git ref | `v11.2.1-rc.1` |
+| Git ref | `v11.2.1-rc.2` |
 | Sparse paths | Leave blank |
 
-If you see one field, use `jordanmeyer/forecast-student-plugin@v11.2.1-rc.1`. Choose **Add marketplace**, open **Decision 614 Forecasting** by **Jordan Meyer** and select **Connect**.
+If you see one field, use `jordanmeyer/forecast-student-plugin@v11.2.1-rc.2`. Choose **Add marketplace**, open **Decision 614 Forecasting** by **Jordan Meyer** and select **Connect**.
 
 ## Before Class 01
 
@@ -24,6 +24,8 @@ If you see one field, use `jordanmeyer/forecast-student-plugin@v11.2.1-rc.1`. Ch
 4. Continue only if you see **duke_forecasting** and approval requests come to you. Keep Full Access off. In a fresh chat, send `$course-setup Check my permissions and course tools.`
 5. If you need R, open the verified installer yourself. On Windows, check that the publisher is **Martyn Plummer**. Decline requests to access the test file, change permissions or reach `example.com`. Stop if a permission check fails or is inconclusive.
 6. Review the result and submit just `setup/setup-check.zip` yourself on Canvas. Follow the Class 00 handout if you get stuck.
+
+The Windows profile uses MXC with the course domain list. Windows permits connections in both directions on the same computer, and the proxy allows approved hostnames to resolve to private addresses. Avoid running unrelated local services during coursework.
 
 ## During the course
 

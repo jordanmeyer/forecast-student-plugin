@@ -13,14 +13,14 @@ for /d %%R in ("C:\Program Files\R\R-4.6.*" "%USERPROFILE%\AppData\Local\Program
 )
 
 if not exist install mkdir install || exit /b 1
-set "installer=install\R-4.6.1-win.exe"
+set "installer=%CD%\install\R-4.6.1-win.exe"
 set "digest=c5424c40cd70ef85765a55d2ff96bb602b5f30ed536938ff004f14db5db3c2df"
 set "system=%SystemRoot%\System32"
-"%system%\curl.exe" -q --fail --location --proto "=https" --retry 2 "https://cran.r-project.org/bin/windows/base/old/4.6.1/R-4.6.1-win.exe" -o "%installer%" || exit /b 1
+"%system%\curl.exe" -q --fail --location --proto "=https" --retry 2 "https://cloud.r-project.org/bin/windows/base/old/4.6.1/R-4.6.1-win.exe" -o "%installer%" || exit /b 1
 "%system%\certutil.exe" -hashfile "%installer%" SHA256 | "%system%\findstr.exe" /i /x "%digest%" >nul || goto untrusted
 rem Query the signed Windows cmdlet for Authenticode status. No scripts or policy changes.
 "%system%\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "(Get-AuthenticodeSignature -LiteralPath $env:installer).Status" | "%system%\findstr.exe" /x "Valid" >nul || goto untrusted
-echo Open the verified %installer% in File Explorer. Finish installing R, then retry setup.
+echo Open the verified "%installer%" in File Explorer. Finish installing R, then retry setup.
 exit /b 0
 
 :untrusted

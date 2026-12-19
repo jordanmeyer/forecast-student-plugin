@@ -9,15 +9,15 @@ Read the [session rules](../../references/session.md) on permissions. This indiv
 
 ## First chat in Decision614
 
-Confirm **Codex → This computer**, **Ask for approval** and the student's empty **Decision614** folder directly inside Home. On Windows, the app needs its administrator-approved sandbox. If setup is incomplete, stop and have the student finish it with the app or campus IT. Never choose the fallback without administrator setup. Never change system policy, grant Full Access or run a course command as administrator.
+Confirm **Codex → This computer**, **Ask for approval** and the student's empty **Decision614** folder directly inside Home. If Windows setup is incomplete, use the app's sandbox setup. Check **Ask for approval** again afterward. Never change system policy, grant Full Access or run a course command as administrator.
 
-Explain that the first command creates **Forecasting** with a [local permission profile](../../scripts/desktop-profile.toml) and the harmless sibling `outside.txt`. Run only `sh "<plugin>/scripts/prepare.sh"` on Mac or `& "<plugin>\scripts\prepare.cmd"` from the Windows app’s PowerShell prompt. Use the installed plugin directory. Leave any existing work intact. Never edit global settings. Do not install software in this chat.
+Explain that the first command creates **Forecasting** with a [local permission profile](../../scripts/desktop-profile.toml) and the harmless sibling `outside.txt`. Run only `sh "<plugin>/scripts/prepare.sh"` on Mac or `cmd.exe /d /c call "<plugin>\scripts\prepare.cmd"` on Windows. Use the installed plugin directory. Leave any existing work intact. Never edit global settings. Do not install software in this chat.
 
 Have the student add a word to the test file, save it and open **Decision614/Forecasting** alone as a new Local project. Ask them to check for **duke_forecasting** with approvals going to them. In a fresh chat there, send `$course-setup Check my permissions and course tools.` Stop here.
 
 ## Fresh chat in Forecasting
 
-Confirm the project and that the student edited the test file and sees the expected permissions. Explain the two negative tests. Decline any request to reach `example.com` or access the outside file or settings. Never elevate the tests, disable the proxy, grant Full Access, edit the profile or switch runtimes to work around a denial.
+Confirm the project and that the student edited the test file and sees the expected permissions. Explain the file and network checks. Decline any request to reach `example.com` or access the outside file or settings. Never elevate the tests, disable the proxy, grant Full Access, edit the profile or switch runtimes to work around a denial.
 
 Run the normal platform launcher with activity `setup` from Forecasting. If it reports a verified R installer, link that file, let the student run it and wait for confirmation. Stop on any signature, operating system or permission warning. Never install system software on the student's behalf. Rerun the same launcher once R is installed. The launcher installs the course packages, checks the models and stock helper, and attempts the NOAA lookup for the latest RDU high. Keep that observation separate from Class 01. Never choose a station or school for the student.
 

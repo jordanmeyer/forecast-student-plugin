@@ -6,10 +6,9 @@ web_search = "disabled"
 allow_login_shell = false
 
 #windows [windows]
-#windows sandbox = "elevated"
+#windows sandbox = "mxc"
 
 [features]
-#windows prefer_mxc = false
 network_proxy = true
 computer_use = false
 browser_use = false
@@ -52,7 +51,8 @@ description = "Decision 614 Forecasting"
 
 [permissions.duke_forecasting.network]
 enabled = true
-allow_local_binding = false
+#mac allow_local_binding = false
+#windows allow_local_binding = true
 
 [permissions.duke_forecasting.network.domains]
 # Public software distributions. No student logins.

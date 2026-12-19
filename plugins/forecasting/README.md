@@ -2,7 +2,7 @@
 
 Complete every assignment independently. Use the agent to run R and check your attempts. Make your own decisions and submit your own work.
 
-For Class 00, choose **Codex → This computer** in the ChatGPT desktop app. Open an empty **Decision614** folder in your home folder. On Windows, complete the app’s administrator-approved sandbox setup first. Keep **Ask for approval** enabled. Send `$course-setup Set up my Forecasting project.` Reopen **Decision614/Forecasting** alone, check **duke_forecasting** and complete the software checks. For later classes, place the separately supplied `course` folder in **Forecasting** once.
+For Class 00, choose **Codex → This computer** in the ChatGPT desktop app. Open an empty **Decision614** folder in your home folder. Check **Ask for approval** before sending `$course-setup Set up my Forecasting project.` Reopen **Decision614/Forecasting** alone, check **duke_forecasting** and complete the software checks. For later classes, place the separately supplied `course` folder in **Forecasting** once.
 
 Start each new chat in **Forecasting** with the assignment’s `$` command. Replace the example with a choice that matters to you. Keep the command and ask the rest in your own words.
 
