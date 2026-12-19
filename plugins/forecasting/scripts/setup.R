@@ -12,7 +12,7 @@ source(file.path(scripts,"course.R"))
 lib <- ".course/library"
 if (activity=="setup") {
     source(file.path(scripts,"desktop.R"))
-    check_permissions()
+    check_permissions(args[-1])
     dir.create(lib,recursive=TRUE,showWarnings=FALSE)
 }
 lib <- course_library(lib)

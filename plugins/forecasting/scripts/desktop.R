@@ -1,5 +1,5 @@
 # Run inside the new Local project, before installing any packages.
-check_permissions <- function() {
+check_permissions <- function(denial) {
     win <- .Platform$OS.type=="windows"
     profile <- readLines(file.path(scripts,"desktop-profile.toml"))
     profile <- if (win) sub("^#windows ","",profile[!startsWith(profile,"#mac ")]) else
@@ -25,17 +25,16 @@ check_permissions <- function() {
     denied("../outside.txt","rb")
     denied("../outside.txt","r+b")
     denied(path,"r+b")
-    probe <- function(host) {
-        system2(if (win) "curl.exe" else "/usr/bin/curl",
-                c("-qsI","--max-time","15","-o",if (win) "NUL" else "/dev/null",
-                  "-w","%{http_connect}:%{http_code}",paste0("https://",host)),stdout=TRUE)
-    }
-    if (!identical(probe("cloud.r-project.org"),"200:200"))
+    # The desktop can terminate the entire command for a denied domain.
+    # The setup skill reports the result of its separate example.com check.
+    if (!identical(denial,"proxy-403") && !(win && identical(denial,"sandbox-denied")))
+        stop("Run the separate course-setup network check first. An explicit denial is required.")
+    cran <- system2(if (win) "curl.exe" else "/usr/bin/curl",
+                    c("-qsI","--max-time","15","-o",if (win) "NUL" else "/dev/null",
+                      "-w","%{http_connect}:%{http_code}","https://cloud.r-project.org"),stdout=TRUE)
+    if (!identical(cran,"200:200"))
         stop("Cannot confirm a working course connection through the proxy.")
-    blocked <- suppressWarnings(probe("example.com"))
-    if (!isTRUE(blocked=="403:000"))
-        stop("The proxy did not explicitly deny the unlisted test site. Stop and check permissions.")
-    message("Course folder writable, profile protected, outside file inaccessible, CRAN reachable, test site blocked.")
+    message("Course folder writable, profile protected, outside file inaccessible, CRAN reachable. Separate test: ",denial)
 }
 
 # Use CRAN desktop binaries. No developer tools or system library changes.
