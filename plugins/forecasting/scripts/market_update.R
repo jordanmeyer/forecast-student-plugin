@@ -1,24 +1,17 @@
 # Read a public YES display. The HTTP Date timestamps the observation, not a trade.
 kalshi_read <- function(path) {
     url <- paste0("https://external-api.kalshi.com/trade-api/v2/",path)
-    tmp <- tempfile()
-    on.exit(unlink(tmp))
     tryCatch({
-        headers <- system2("curl", c("-q","-s","--max-time","6","-D","-","-o",shQuote(tmp),shQuote(url)),
-                           stdout=TRUE,stderr=FALSE)
-        code <- tail(grep("^HTTP/",headers,value=TRUE),1)
-        if (grepl(" 404",code) && startsWith(path,"markets/"))
+        response <- curl::curl_fetch_memory(url,handle=curl::new_handle(timeout=6))
+        if (response$status_code==404 && startsWith(path,"markets/"))
             return(kalshi_read(paste0("historical/",path)))
-        stopifnot(grepl(" 200",code))
-        # HTTP month names are English irrespective of the student's locale.
-        date <- tail(grep("^date:",headers,ignore.case=TRUE,value=TRUE),1)
-        fields <- strsplit(trimws(date)," +")[[1]]
-        observed <- as.POSIXct(sprintf("%s-%02d-%s %s",fields[5],match(fields[4],month.abb),
-                                      fields[3],fields[6]),tz="UTC")
+        stopifnot(response$status_code==200)
+        date <- curl::parse_headers_list(response$headers)$date
+        observed <- curl::parse_date(date)
         checked <- Sys.time()
         age <- as.numeric(difftime(checked,observed,units="secs"))
-        stopifnot(fields[7]=="GMT",age>=0,age<=300)
-        reading <- jsonlite::read_json(tmp,simplifyVector=TRUE)
+        stopifnot(length(age)==1, is.finite(age), age>=0, age<=300)
+        reading <- jsonlite::parse_json(rawToChar(response$content),simplifyVector=TRUE)
         reading$url <- url
         reading$observed <- format(observed,"%Y-%m-%dT%H:%M:%SZ",tz="UTC")
         reading$checked <- format(checked,"%Y-%m-%dT%H:%M:%SZ",tz="UTC")

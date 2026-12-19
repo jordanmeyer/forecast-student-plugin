@@ -1,7 +1,9 @@
 # Run from an activity folder after setup.R. No teacher-generated input.
-scripts <- dirname(normalizePath(sub("^--file=","",grep("^--file=",commandArgs(FALSE),value=TRUE)[1])))
-.libPaths(c("../.course/library",.Library))
-for (name in c("course","events","event_results","game_tools","cash-calendar","homework"))
+script <- sub("^--file=","",grep("^--file=",commandArgs(FALSE),value=TRUE)[1])
+scripts <- dirname(normalizePath(script,mustWork=FALSE))
+source(file.path(scripts,"course.R"))
+course_library()
+for (name in c("events","event_results","game_tools","cash-calendar","homework"))
     source(file.path(scripts,paste0(name,".R")))
 
 # A draft has no standing. Canvas timestamps the actual commitment.

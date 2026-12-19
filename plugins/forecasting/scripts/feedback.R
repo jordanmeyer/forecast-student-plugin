@@ -147,9 +147,9 @@ lab_feedback <- function(kit) {
 
 if (sys.nframe()==0L) {
     script <- sub("^--file=","",grep("^--file=",commandArgs(FALSE),value=TRUE)[1])
-    scripts <- dirname(normalizePath(script))
-    .libPaths(c("../.course/library",.libPaths()))
+    scripts <- dirname(normalizePath(script,mustWork=FALSE))
     source(file.path(scripts,"course.R"))
+    course_library()
     source(file.path(scripts,"acquire.R"))
     lab_feedback(verify_kit())
 }

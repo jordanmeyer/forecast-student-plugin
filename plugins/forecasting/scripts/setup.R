@@ -1,28 +1,29 @@
 args <- commandArgs(TRUE)
 activity <- if (length(args)) args[[1]] else "setup"
 script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value=TRUE)[1])
-scripts <- dirname(normalizePath(script))
+scripts <- dirname(normalizePath(script,mustWork=FALSE))
 plugin <- dirname(scripts)
 if (!grepl("^[a-z][a-z-]*$", activity)) stop("Use a named course activity.")
 if (file.exists("manifest.json")) stop("Open the Forecasting project, not an activity folder.")
 if (getRversion() < "4.6.0" || getRversion() >= "4.7.0" || .Platform$pkgType == "source")
     stop("Use the course launcher to install the desktop build of R 4.6.x.")
 
+source(file.path(scripts,"course.R"))
 lib <- ".course/library"
 if (activity=="setup") {
     source(file.path(scripts,"desktop.R"))
     check_permissions()
     dir.create(lib,recursive=TRUE,showWarnings=FALSE)
-} else if (!dir.exists(lib)) stop("Run $course-setup in Forecasting first.")
-.libPaths(c(lib,.Library),include.site=FALSE)
-if (activity=="setup") install_packages(normalizePath(lib))
+}
+lib <- course_library(lib)
+if (activity=="setup") install_packages(lib)
 version <- jsonlite::read_json(file.path(plugin,"plugin.json"))$version
 release <- readLines(file.path(plugin,"release.txt"))
 
 if (activity=="setup") {
     dir.create(activity,showWarnings=FALSE)
     setwd(activity)
-    save_report(release,version,check_tools())
+    save_report(list(release_id=release,plugin_version=version),check_tools())
     quit(status=0)
 }
 
@@ -30,11 +31,10 @@ if (activity=="setup") {
 src <- file.path("course",activity)
 if (!file.exists(file.path(src,"manifest.json")))
     stop("Open the matching class materials in Forecasting/course before starting this activity.")
-src <- normalizePath(src)
+src <- normalizePath(src,mustWork=FALSE)
 kit <- jsonlite::read_json(file.path(src,"manifest.json"))
 if (!identical(kit$activity,activity) || !identical(kit$plugin_version,version) || !identical(kit$release_id,release))
     stop("The plugin and class materials are from different releases. Open the matching class materials.")
-source(file.path(scripts,"course.R"))
 source(file.path(scripts,"acquire.R"))
 dir.create(activity,showWarnings=FALSE)
 setwd(activity)
@@ -53,6 +53,26 @@ if (length(field)) {
         saved <- c(saved, prior[[field]])
     }
     codes <- unique(toupper(c(saved, if (!score && nzchar(option)) option)))
+    if (field=="stock") {
+        source(file.path(scripts,"beta-returns.R"))
+        if (!stock_ticker(tail(codes,1))) {
+            cat("Choose a company stock quoted in USD with 61 month ends matching SPY. Pass its ticker, for example beta KO.\n")
+            quit(status=0)
+        }
+        # An unsuccessful lookup must not lock the student into an unusable ticker.
+        if (length(codes)>1L && file.exists("acquisition/fetch-failure.json") &&
+            jsonlite::read_json("acquisition/fetch-failure.json")$stock==saved &&
+            !file.exists("acquisition/request.json") && !file.exists("evidence/beta.csv")) {
+            kit$stock <- saved
+            prepare_activity(src,kit)
+            sheet <- readLines("responses.md", encoding="UTF-8")
+            stopifnot(sheet[2]==paste("Choice ·",saved))
+            codes <- kit$stock <- tail(codes,1)
+            sheet[2] <- paste("Choice ·",codes)
+            writeLines(sheet,"responses.md",useBytes=TRUE)
+            jsonlite::write_json(kit,"manifest.json",auto_unbox=TRUE,pretty=TRUE,digits=NA,null="null")
+        }
+    }
     if (length(codes) > 1L) stop("Keep your original ",field," choice for this release: ",saved[1])
     if (field == "school") {
         if (!length(codes)) {
@@ -82,11 +102,6 @@ if (length(field)) {
             cat("Wait for the student to choose a station. Start with its exact NOAA ID.\n")
             quit(status=0)
         }
-    } else if (!length(codes) || !codes %in% names(kit$options)) {
-        print(unlist(kit$options))
-        if (length(codes)) stop("Unknown ",field," code. Choose from this release's list.")
-        cat("Ask the student to choose a",field,"before starting. Append its code to the command.\n")
-        quit(status=0)
     }
     kit[[field]] <- codes
     cat(if (length(saved)) "Saved" else "Selected",field,codes,"\n")

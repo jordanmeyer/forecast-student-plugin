@@ -18,7 +18,8 @@ set "digest=c5424c40cd70ef85765a55d2ff96bb602b5f30ed536938ff004f14db5db3c2df"
 set "system=%SystemRoot%\System32"
 "%system%\curl.exe" -q --fail --location --proto "=https" --retry 2 "https://cloud.r-project.org/bin/windows/base/old/4.6.1/R-4.6.1-win.exe" -o "%installer%" || exit /b 1
 "%system%\certutil.exe" -hashfile "%installer%" SHA256 | "%system%\findstr.exe" /i /x "%digest%" >nul || goto untrusted
-rem Query the signed Windows cmdlet for Authenticode status. No scripts or policy changes.
+rem Load the Windows signature cmdlet without inheriting a second copy from the app.
+set "PSModulePath=%system%\WindowsPowerShell\v1.0\Modules"
 "%system%\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "(Get-AuthenticodeSignature -LiteralPath $env:installer).Status" | "%system%\findstr.exe" /x "Valid" >nul || goto untrusted
 echo Open the verified "%installer%" in File Explorer. Finish installing R, then retry setup.
 exit /b 0

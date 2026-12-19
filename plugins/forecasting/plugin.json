@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "forecasting",
-  "version": "11.2.1",
+  "version": "11.6.1",
   "description": "Set up each activity, retrieve dated inputs and run student-specified forecasting analyses for Decision 614.",
   "author": {
     "name": "Jordan Meyer"
@@ -17,7 +17,7 @@
           "$course-setup Set up my Forecasting project.",
           "$weather Find the closest qualifying NOAA station to Durham, NC.",
           "$returning-players I want to follow Duke. Which players are eligible for forecasting?",
-          "$stock-beta I think Nvidia’s beta exceeds one. How could I test that?",
+          "$stock-beta Is Nvidia more sensitive to market moves than SPY?",
           "$team-margin I follow Duke. Can we find a training game against North Carolina?",
           "$team-efficiency I think prior pace adds little. How could I test that for Duke?",
           "$tax-deposits I’d like to use Monday as my reference day and measure time in days.",

@@ -4,7 +4,6 @@ check_permissions <- function() {
     profile <- readLines(file.path(scripts,"desktop-profile.toml"))
     profile <- if (win) sub("^#windows ","",profile[!startsWith(profile,"#mac ")]) else
         sub("^#mac ","",profile[!startsWith(profile,"#windows ")])
-    profile <- sub("COURSE_TMP",normalizePath(".course/tmp",winslash="/",mustWork=FALSE),profile,fixed=TRUE)
     path <- ".codex/config.toml"
     if (!file.exists(path) || !identical(readLines(path),profile))
         stop("Open the prepared Forecasting folder with its original duke_forecasting profile.")
@@ -47,17 +46,20 @@ install_packages <- function(lib) {
     ext <- if (.Platform$OS.type=="windows") ".zip" else ".tgz"
     for (name in names(versions)) {
         version <- versions[[name]]
-        installed <- file.exists(file.path(lib,name,"DESCRIPTION"))
-        if (installed && packageVersion(name,lib.loc=lib)==version) next
+        description <- file.path(lib,name,"DESCRIPTION")
+        if (file.exists(description) && read.dcf(description,"Version")[1]==version) next
         file <- paste0(name,"_",version,ext)
         dest <- file.path(tempdir(),file)
         download.file(paste0(contrib.url(getOption("repos"),type=type),"/",file),dest,mode="wb")
         install.packages(dest,lib=lib,repos=NULL,type=type)
-        stopifnot(packageVersion(name,lib.loc=lib)==version)
+        stopifnot(read.dcf(description,"Version")[1]==version)
     }
-    if (!requireNamespace("prophet",quietly=TRUE))
-        install.packages("prophet",lib=lib,type="binary",quiet=TRUE)
-    if (!requireNamespace("prophet",quietly=TRUE)) stop("Prophet could not load. Check the R package download.")
+    packages <- c("quantmod","nortest","curl","prophet")
+    missing <- packages[!vapply(packages,requireNamespace,logical(1),quietly=TRUE)]
+    if (length(missing)) install.packages(missing,lib=lib,type="binary",quiet=TRUE)
+    for (pkg in packages) loadNamespace(pkg,lib.loc=lib)
+    for (name in names(versions))
+        stopifnot(getNamespaceVersion(loadNamespace(name,lib.loc=lib))==versions[[name]])
 }
 
 # The same course routines run later on the student's own questions and data.
@@ -87,12 +89,12 @@ check_tools <- function() {
     dev.off()
     stopifnot(file.size(chart)>0)
 
-    # Warm the exact locked environment the stock lab will reuse.
-    stock <- system2(file.path(R.home("bin"),"Rscript"),
-                     c("--vanilla",shQuote(file.path(scripts,"fetch-beta.R")),"--check"),stdout=TRUE)
-    if (!is.null(attr(stock,"status")) || !any(startsWith(stock,"Python 3.12.")))
-        stop("The stock package check did not finish.")
-    message(tail(stock,1))
+    # Test the packages without making a transient market outage a setup failure.
+    bars <- xts::xts(cbind(Test.Adjusted=c(100,110)),as.Date(c("2026-01-30","2026-02-27")))
+    normal <- nortest::ad.test(seq_len(60))
+    timestamp <- curl::parse_date("Sun, 06 Nov 1994 08:49:37 GMT")
+    stopifnot(identical(as.numeric(quantmod::Ad(bars)),c(100,110)),
+              abs(normal$statistic-0.64345)<1e-5,as.numeric(timestamp)==784111777)
 
     options(timeout=12)
     today <- Sys.Date()
@@ -102,8 +104,8 @@ check_tools <- function() {
     if (is.null(recent)) "unavailable" else tail(recent$date,1)
 }
 
-save_report <- function(release,version,observation) {
-    receipt <- setup_receipt(release,version,getRversion(),observation)
+save_report <- function(kit,observation) {
+    receipt <- setup_receipt(kit,getRversion(),observation)
     dest <- file.path(getwd(),"setup-check.zip")
     work <- tempfile()
     dir.create(work)
@@ -115,13 +117,13 @@ save_report <- function(release,version,observation) {
         system2("/usr/bin/zip",c("-qX","setup-check.zip","verification.txt"))
     stopifnot(status==0,identical(unzip("setup-check.zip",list=TRUE)$Name,"verification.txt"))
     stopifnot(file.copy("setup-check.zip",dest,overwrite=TRUE))
-    cat(paste(receipt,collapse="\n"),"\nCanvas file:",normalizePath(dest),"\n")
+    cat(paste(receipt,collapse="\n"),"\nCanvas file:",dest,"\n")
 }
 
 # Keep the upload human-readable and independent of usernames, directories and local logs.
-setup_receipt <- function(release,version,r,observation) {
-    c("Decision 614 setup check",paste("Release",release),paste("Plugin",version),
+setup_receipt <- function(kit,r,observation) {
+    c("Decision 614 setup check",paste("Release",kit$release_id),paste("Plugin",kit$plugin_version),
       "Permissions passed for duke_forecasting",paste("R",r),
       "Regression, classification, Prophet, Holt-Winters, CSV and PDF passed",
-      "Python 3.12 stock packages passed",paste("RDU observation",observation))
+      "R packages quantmod, nortest and curl passed",paste("RDU observation",observation))
 }

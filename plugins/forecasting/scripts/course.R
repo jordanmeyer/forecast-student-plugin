@@ -1,3 +1,20 @@
+# Use the same project library in the launcher, activity scripts and replays.
+course_library <- function(path="../.course/library") {
+    if (!dir.exists(path)) stop("Run $course-setup in Forecasting first.")
+    lib <- normalizePath(path,"/",mustWork=FALSE)
+    # MXC can read a package but cannot look up its parent folders. Let R use
+    # its full-path fallback only for existing entries in this library.
+    if (.Platform$OS.type=="windows" &&
+        inherits(try(normalizePath(lib,mustWork=TRUE),silent=TRUE),"try-error")) {
+        suppressMessages(trace("normalizePath",where=baseenv(),print=FALSE,tracer=bquote({
+            if (all(startsWith(paste0(chartr("\\","/",path),"/"),.(paste0(lib,"/")))) &&
+                all(file.exists(path))) mustWork <- FALSE
+        })))
+    }
+    .libPaths(lib,include.site=FALSE)
+    invisible(lib)
+}
+
 # Run from the activity folder. The blank response sheet becomes the student's own work.
 verify_kit <- function() {
     kit <- jsonlite::read_json("manifest.json")

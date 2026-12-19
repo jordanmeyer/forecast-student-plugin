@@ -10,7 +10,7 @@ Start each new chat in **Forecasting** with the assignment’s `$` command. Repl
 |---|---|
 | `$weather Find the closest qualifying NOAA station to Durham, NC.` | Use your city and state or country, or give a qualifying NOAA station ID. |
 | `$returning-players I want to follow Duke. Which players are eligible for forecasting?` | Use a Division I school name, such as your alma mater or hometown team. Pick a player from its eligible roster. The same school carries into margin, efficiency and alerts. |
-| `$stock-beta I think Nvidia’s beta exceeds one. How could I test that?` | Use a company from the CAPM reading. For example, replace Nvidia with Apple (AAPL). Everyone compares with SPY. |
+| `$stock-beta Is Nvidia more sensitive to market moves than SPY?` | Choose any stock quoted in USD with 61 month ends matching SPY. For example, try Coca-Cola (KO). |
 
 The first time you use one of these examples unchanged, the agent will ask whether to keep that subject. Later assignments use your saved choices.
 
@@ -40,7 +40,7 @@ Submit each graded computer lab on Canvas by 9 p.m. the day of class. You can fi
 | 10 | Seasonal receipts | `$seasonal-receipts` | Test Prophet against regression and two benchmarks. |
 | 10 | Seasonal outlays | `$seasonal-outlays` | Compare seasonal smoothing with last year for a future month. |
 
-Setup is the only pre-assignment. Begin the weather lab in Class 01. The CAPM note is independent reading before Class 02. Class 06 reopens your win lab and Class 07 continues Midterm Practice from your paper or digital answers. The Class 08 midterm uses printed evidence without devices. Use Class 11 for individual project work. Class 12 covers organizational pressure and ethics through classroom cases.
+Setup is the only pre-assignment. Begin the weather lab in Class 01. The Stock Beta lab introduces CAPM in Class 02. Class 06 reopens your win lab and Class 07 continues Midterm Practice from your paper or digital answers. The Class 08 midterm uses printed evidence without devices. Use Class 11 for individual project work. Class 12 covers organizational pressure and ethics through classroom cases.
 
 Follow the numbered questions and checklist in `responses.md`. Make your prediction and try the hand checks before asking the agent to check your reasoning. Keep first attempts and add corrections. Use the agent to run R. Write every explanation yourself.
 
